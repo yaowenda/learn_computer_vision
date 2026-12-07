@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+<rect width="1100" height="580" fill="#f8fafc"/>
+<style>text{font-family:"Microsoft YaHei",sans-serif;fill:#18304a;text-anchor:middle;font-size:22px}.small{font-size:18px}rect.box{fill:#e0efff;stroke:#406d9b;stroke-width:2}path{fill:none;stroke:#406d9b;stroke-width:2;marker-end:url(#a)}</style>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#406d9b" stroke="none"/></marker></defs>
+<text x="550" y="42" font-size="28">多头注意力：并行计算 → 拼接 → 输出投影</text>
+<rect class="box" x="35" y="235" width="150" height="95" rx="12"/><text x="110" y="275">输入 X</text><text class="small" x="110" y="308">n × d_model</text>
+<rect class="box" x="260" y="100" width="245" height="90" rx="12"/><text x="382" y="137">头 1：Q₁、K₁、V₁</text><text class="small" x="382" y="170">注意力输出 Z₁：n × d_v</text>
+<rect class="box" x="260" y="235" width="245" height="90" rx="12"/><text x="382" y="272">头 2：Q₂、K₂、V₂</text><text class="small" x="382" y="305">注意力输出 Z₂：n × d_v</text>
+<rect class="box" x="260" y="370" width="245" height="90" rx="12"/><text x="382" y="407">头 h：Qₕ、Kₕ、Vₕ</text><text class="small" x="382" y="440">注意力输出 Zₕ：n × d_v</text>
+<rect class="box" x="590" y="225" width="160" height="110" rx="12"/><text x="670" y="267">按特征维拼接</text><text class="small" x="670" y="305">n × (h·d_v)</text>
+<rect class="box" x="835" y="225" width="225" height="110" rx="12"/><text x="947" y="267">输出投影 W_O</text><text class="small" x="947" y="305">输出：n × d_model</text>
+<path d="M185 280 L220 280 L220 145 L260 145"/><path d="M185 280 L260 280"/><path d="M220 280 L220 415 L260 415"/>
+<path d="M505 145 L550 145 L550 280 L590 280"/><path d="M505 280 L590 280"/><path d="M505 415 L550 415 L550 280"/><path d="M750 280 L835 280"/>
+<text class="small" x="550" y="515">每个头拥有自己的投影参数；拼接后的宽度不必等于主干宽度，因此还需输出投影。</text>
+<text class="small" x="550" y="550">依据讲义公式重新绘制；原外链图片已失效。</text></svg>
